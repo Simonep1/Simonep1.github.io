@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <meta name="description" content="Homework 8, part 2: conditional probability, Bayes' theorem, priors, likelihoods, posteriors and examples.">
+  <title>Conditional Probability and Bayes | Homework 8</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/bayes.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="site-header-inner">
+    <a class="brand" href="index.html">Homework <span>08</span></a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="convergence.html">Convergence</a>
+      <a href="bayes.html" aria-current="page">Bayesian inference</a>
+    </nav>
+  </div></header>
+  <main id="main" class="page">
+    <div class="hero compact">
+      <span class="eyebrow">Homework 8 · Part 2</span>
+      <h1>Conditional Probability, Bayes' Theorem and Statistical Inference</h1>
+      <p class="lead">Conditional probability allows us to reason with information already observed. Bayes' theorem uses this idea to update probabilities when new evidence becomes available.</p>
+    </div>
+    <div class="article-layout">
+      <aside class="contents" aria-label="On this page">
+        <strong>Contents</strong>
+        <a href="#conditional">Conditional probability</a>
+        <a href="#bayes">Bayes' theorem</a>
+        <a href="#components">Prior, likelihood, posterior</a>
+        <a href="#alerts">Example 1: alerts</a>
+        <a href="#coin">Example 2: coin</a>
+        <a href="#discussion">Discussion</a>
+      </aside>
+      <article class="article">
+        <section id="conditional">
+          <h2>1. Conditional probability</h2>
+          <p>Conditional probability measures the probability of an event <span class="math">A</span> given that another event <span class="math">B</span> has occurred. When <span class="math">P(B) &gt; 0</span>,</p>
+          <div class="equation">P(A | B) = <span class="frac"><span>P(A ∩ B)</span><span>P(B)</span></span>.</div>
+          <p>In probability theory, this is a way to restrict attention to outcomes compatible with <span class="math">B</span>. In statistics, the same idea helps us reason about unknown quantities after observing data.</p>
+          <p>It is important not to confuse <span class="math">P(A | B)</span> with <span class="math">P(B | A)</span>. They answer different questions and are generally not equal.</p>
+        </section>
+
+        <section id="bayes">
+          <h2>2. Bayes' theorem</h2>
+          <p>Bayes' theorem follows from the definition of conditional probability. For a hypothesis <span class="math">H</span> and observed evidence <span class="math">E</span>,</p>
+          <div class="equation">P(H | E) = <span class="frac"><span>P(E | H) P(H)</span><span>P(E)</span></span>.</div>
+          <p>If there are just two possible hypotheses, <span class="math">H</span> and its complement <span class="math">¬H</span>, then</p>
+          <div class="equation">P(H | E) = <span class="frac"><span>P(E | H) P(H)</span><span>P(E | H) P(H) + P(E | ¬H) P(¬H)</span></span>.</div>
+          <p>The denominator is the total probability of observing the evidence. It ensures that the updated probabilities are correctly normalized.</p>
+        </section>
+
+        <section id="components">
+          <h2>3. Prior, likelihood and posterior</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Component</th><th>What it represents</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Prior</strong> <span class="math">P(H)</span></td><td>How plausible the hypothesis was before seeing the current evidence.</td></tr>
+              <tr><td><strong>Likelihood</strong> <span class="math">P(E | H)</span></td><td>How likely the observed evidence would be if the hypothesis were true.</td></tr>
+              <tr><td><strong>Posterior</strong> <span class="math">P(H | E)</span></td><td>How plausible the hypothesis is after using the evidence.</td></tr>
+            </tbody>
+          </table></div>
+          <div class="rule-box"><p class="math"><strong>Posterior ∝ Likelihood × Prior</strong></p><p>The prior is updated using the information contained in the data. The result can become the prior when new observations arrive.</p></div>
+          <p>For an unknown parameter <span class="math">θ</span>, Bayesian inference uses a prior distribution <span class="math">π(θ)</span> and the likelihood <span class="math">L(θ; x) = P(x | θ)</span> (or a density for continuous data). The posterior distribution is proportional to <span class="math">L(θ; x)π(θ)</span>.</p>
+          <p>A likelihood is a function of the parameter for fixed observed data; <strong>it is not, on its own, a probability distribution over the parameter.</strong> That distinction is important in statistical inference.</p>
+        </section>
+
+        <section id="alerts">
+          <h2>4. Example 1: intrusion-detection alerts</h2>
+          <p>Suppose a security system raises an alert. We know the following values for a hypothetical network:</p>
+          <ul>
+            <li>Only <strong>1%</strong> of connections are actually malicious: <span class="math">P(A) = 0.01</span>.</li>
+            <li>The system detects <strong>90%</strong> of malicious connections: <span class="math">P(alert | A) = 0.90</span>.</li>
+            <li>It also raises an alert for <strong>5%</strong> of legitimate connections: <span class="math">P(alert | ¬A) = 0.05</span>.</li>
+          </ul>
+          <p>What is the probability that a connection is malicious <em>given that an alert was raised</em>?</p>
+          <div class="equation">P(A | alert) = <span class="frac"><span>0.90 × 0.01</span><span>0.90 × 0.01 + 0.05 × 0.99</span></span> ≈ 0.1538.</div>
+          <p>The posterior probability is only <strong>15.38%</strong>, even though the detection rate is 90%. The low base rate of malicious connections makes false alarms relatively common.</p>
+          <p>We can check the calculation using 10,000 connections:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Connection type</th><th>Alert</th><th>No alert</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td>Malicious</td><td>90</td><td>10</td><td>100</td></tr>
+              <tr><td>Legitimate</td><td>495</td><td>9,405</td><td>9,900</td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>585</strong></td><td>9,415</td><td>10,000</td></tr>
+            </tbody>
+          </table></div>
+          <p>Among the 585 alerts, 90 correspond to malicious connections: <span class="math">90/585 ≈ 15.38%</span>.</p>
+          <div class="demo">
+            <h3>What if the prior changes?</h3>
+            <p class="demo-intro">Change the assumed percentage of malicious connections. The detection rate (90%) and false-positive rate (5%) stay the same.</p>
+            <label for="attack-prior"><strong>Prior probability of a malicious connection</strong></label>
+            <div class="range-container"><input id="attack-prior" type="range" min="0.1" max="20" step="0.1" value="1" aria-describedby="prior-explanation"><output id="prior-value" for="attack-prior">1.0%</output></div>
+            <div class="bayes-result" aria-live="polite"><span>P(malicious | alert)</span><strong id="posterior-value">15.38%</strong></div>
+            <p id="prior-explanation" class="small" style="margin:14px 0 0">The posterior depends on both the evidence and how common the event was before the alert.</p>
+          </div>
+          <p>This is relevant when evaluating alarms, medical tests and classifiers for rare events. A system can have good sensitivity but still produce many false positives when the event is uncommon.</p>
+        </section>
+
+        <section id="coin">
+          <h2>5. Example 2: estimating an unknown probability</h2>
+          <p>Suppose a coin is tossed 10 times, resulting in <strong>7 heads and 3 tails</strong>. Let <span class="math">θ</span> be the unknown probability of heads. Assuming independent tosses, the likelihood is</p>
+          <div class="equation">L(θ) = <span class="frac"><span>10!</span><span>7! 3!</span></span> θ<sup>7</sup>(1 − θ)<sup>3</sup>.</div>
+          <p>The likelihood is highest at <span class="math">θ = 0.7</span>, the observed proportion. In a Bayesian analysis we also choose a prior distribution for <span class="math">θ</span>. A Beta prior is useful because, with binomial data, the posterior is again a Beta distribution:</p>
+          <div class="equation">Beta(a, b) + 7 heads, 3 tails → Beta(a + 7, b + 3).</div>
+          <p>Two different choices give:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Prior</th><th>Prior mean</th><th>Posterior</th><th>Posterior mean</th></tr></thead>
+            <tbody>
+              <tr><td>Beta(1, 1) (uniform)</td><td>0.50</td><td>Beta(8, 4)</td><td>8/12 ≈ <strong>0.667</strong></td></tr>
+              <tr><td>Beta(8, 2) (favours heads)</td><td>0.80</td><td>Beta(15, 5)</td><td>15/20 = <strong>0.750</strong></td></tr>
+            </tbody>
+          </table></div>
+          <p>Both analyses use the same observations and likelihood, but they reach different posterior means. The second prior places more weight on higher values of <span class="math">θ</span>. With more tosses, the data generally have a stronger influence relative to these fixed priors.</p>
+        </section>
+
+        <section id="discussion">
+          <h2>6. Applications, advantages and limitations</h2>
+          <div class="compare-grid">
+            <div><h3>Advantages</h3><p>Bayesian inference combines previous information with new data, provides a full distribution for uncertain parameters, and can be updated sequentially.</p></div>
+            <div><h3>Limitations</h3><p>Conclusions may depend on the chosen prior, especially with few observations. They also depend on the likelihood model being appropriate for the data.</p></div>
+          </div>
+          <p style="margin-top:22px">The alert example shows why base rates cannot be ignored. The coin example shows how prior assumptions can affect estimates. In both cases, Bayes' theorem makes these assumptions explicit rather than removing them.</p>
+          <p>A posterior probability expresses uncertainty <em>under the model and assumptions used</em>. It does not by itself establish a causal relationship, and new evidence is useful only when its likelihood has been modelled correctly.</p>
+        </section>
+        <a class="next-link" href="convergence.html"><span><small>Back · Part 1</small><strong>Modes of convergence</strong></span><span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><span>Simone Paris · 2346573</span><span>Statistics · Homework 8</span></div></footer>
+</body>
+</html>

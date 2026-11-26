@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <meta name="description" content="Homework 8, part 1: modes of convergence, the Law of Large Numbers, the Central Limit Theorem and the square-root-of-n scaling.">
+  <title>Modes of Convergence | Homework 8</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/convergence.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="site-header-inner">
+    <a class="brand" href="index.html">Homework <span>08</span></a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="convergence.html" aria-current="page">Convergence</a>
+      <a href="bayes.html">Bayesian inference</a>
+    </nav>
+  </div></header>
+  <main id="main" class="page">
+    <div class="hero compact">
+      <span class="eyebrow">Homework 8 · Part 1</span>
+      <h1>Modes of Convergence in Probability Theory</h1>
+      <p class="lead">When we say that a sequence of random variables converges, we need to specify in which sense. The choice matters, especially when studying sample averages.</p>
+    </div>
+    <div class="article-layout">
+      <aside class="contents" aria-label="On this page">
+        <strong>Contents</strong>
+        <a href="#definitions">Four modes</a>
+        <a href="#relations">Relations</a>
+        <a href="#lln-clt">LLN and CLT</a>
+        <a href="#scaling">Why √n?</a>
+        <a href="#example">Example</a>
+      </aside>
+      <article class="article">
+        <section id="definitions">
+          <h2>1. Four different modes of convergence</h2>
+          <p>Let <span class="math">X<sub>n</sub></span> be a sequence of random variables and <span class="math">X</span> its possible limit. The four modes describe different ways in which the gap between them can become small.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mode</th><th>Definition</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>In probability</strong></td>
+                  <td><span class="math">P(|X<sub>n</sub> − X| &gt; ε) → 0</span> for every <span class="math">ε &gt; 0</span>.</td>
+                  <td>The probability of a noticeable error goes to zero.</td>
+                </tr>
+                <tr>
+                  <td><strong>Almost surely (a.s.)</strong></td>
+                  <td><span class="math">P(lim X<sub>n</sub> = X) = 1</span>.</td>
+                  <td>For almost every outcome, the sequence itself approaches <span class="math">X</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>In mean square (L²)</strong></td>
+                  <td><span class="math">E[(X<sub>n</sub> − X)<sup>2</sup>] → 0</span>.</td>
+                  <td>The average squared error tends to zero.</td>
+                </tr>
+                <tr>
+                  <td><strong>In distribution</strong></td>
+                  <td><span class="math">F<sub>Xₙ</sub>(t) → F<sub>X</sub>(t)</span> at every continuity point of <span class="math">F<sub>X</sub></span>.</td>
+                  <td>The distributions approach each other; individual values need not be close.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Almost sure convergence concerns complete sequences of outcomes. Convergence in probability only asks that large deviations become unlikely as <span class="math">n</span> grows. L² convergence also takes the size of the errors into account, while convergence in distribution is about the shape of the probability law.</p>
+        </section>
+
+        <section id="relations">
+          <h2>2. How are these modes related?</h2>
+          <div class="rule-box">
+            <p class="math"><strong>Almost surely</strong> ⇒ <strong>In probability</strong> ⇒ <strong>In distribution</strong></p>
+            <p class="math"><strong>In L²</strong> ⇒ <strong>In probability</strong></p>
+          </div>
+          <p>The arrows work in the indicated direction, but not generally in reverse. Also, almost sure convergence and L² convergence do not imply one another without additional assumptions.</p>
+          <p>One useful exception is that <strong>convergence in distribution to a constant</strong> also implies convergence in probability to that constant.</p>
+        </section>
+
+        <section id="lln-clt">
+          <h2>3. Their role in LLN and CLT</h2>
+          <p>Consider independent and identically distributed (i.i.d.) random variables <span class="math">X<sub>1</sub>, …, X<sub>n</sub></span> with mean <span class="math">μ</span>. The sample mean is</p>
+          <div class="equation"><span class="eq-line">X̄<sub>n</sub> = <span class="frac"><span>X<sub>1</sub> + ··· + X<sub>n</sub></span><span>n</span></span>.</span></div>
+          <h3>Law of Large Numbers (LLN)</h3>
+          <p>The LLN states that the sample mean approaches the population mean as the sample size increases. For i.i.d. variables with finite mean, both the weak and strong forms apply:</p>
+          <div class="equation">
+            <span class="eq-line">Weak LLN: X̄<sub>n</sub> → μ &nbsp; (in probability)</span>
+            <span class="eq-line">Strong LLN: X̄<sub>n</sub> → μ &nbsp; (almost surely)</span>
+          </div>
+          <p>If the variance is finite as well, <span class="math">X̄<sub>n</sub></span> also converges to <span class="math">μ</span> in mean square, because <span class="math">E[(X̄<sub>n</sub> − μ)<sup>2</sup>] = σ²/n → 0</span>.</p>
+          <h3>Central Limit Theorem (CLT)</h3>
+          <p>For i.i.d. variables with finite, non-zero variance <span class="math">σ²</span>, the CLT describes the <em>distribution of the scaled error</em>:</p>
+          <div class="equation"><span class="eq-line"><span class="frac"><span>√n (X̄<sub>n</sub> − μ)</span><span>σ</span></span> → N(0, 1) &nbsp; (in distribution).</span></div>
+          <p>The LLN says where the sample mean is going. The CLT describes how its fluctuations behave around that limit. The CLT does not say that the original observations are normally distributed, nor that the standardized error converges almost surely to a normal random variable.</p>
+        </section>
+
+        <section id="scaling">
+          <h2>4. Why does √n appear so often?</h2>
+          <p>When observations are independent and each has variance <span class="math">σ²</span>, variances add:</p>
+          <div class="equation">
+            <span class="eq-line">Var(X<sub>1</sub> + ··· + X<sub>n</sub>) = nσ²</span>
+            <span class="eq-line">Var(X̄<sub>n</sub>) = <span class="frac"><span>nσ²</span><span>n²</span></span> = <span class="frac"><span>σ²</span><span>n</span></span></span>
+            <span class="eq-line">SD(X̄<sub>n</sub>) = <span class="frac"><span>σ</span><span>√n</span></span></span>
+          </div>
+          <p>So the standard error of the mean decreases at rate <span class="math">1/√n</span>. Multiplying the estimation error by <span class="math">√n</span> keeps its scale from shrinking to zero; dividing by <span class="math">σ</span> makes the asymptotic variance equal to 1.</p>
+          <p>The same rate appears in statistical inference: for sufficiently large samples, a confidence interval for a mean often has a margin of error proportional to <span class="math">1/√n</span>. To halve this margin, we need about four times as many observations.</p>
+          <div class="note"><p><strong>Why independence matters.</strong> In general, <span class="math">Var(∑X<sub>i</sub>) = ∑Var(X<sub>i</sub>) + 2∑<sub>i&lt;j</sub>Cov(X<sub>i</sub>, X<sub>j</sub>)</span>. Independence makes the covariance terms zero. Uncorrelated variables are enough for variance additivity, but independence is a standard assumption in the classical LLN and CLT; with dependence, the usual scaling and conclusions may require extra conditions.</p></div>
+        </section>
+
+        <section id="example">
+          <h2>5. Example: repeated Bernoulli trials</h2>
+          <p>Suppose each observation is 1 with probability <span class="math">p = 0.6</span> and 0 otherwise. Its mean is <span class="math">0.6</span> and its variance is <span class="math">p(1 − p) = 0.24</span>. The theoretical standard deviation of the sample mean is <span class="math">√(0.24/n)</span>.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Sample size n</th><th>SD of sample mean</th><th>Interpretation</th></tr></thead>
+            <tbody>
+              <tr><td>25</td><td>0.0980</td><td>More variation between samples</td></tr>
+              <tr><td>100</td><td>0.0490</td><td>About half the previous SD</td></tr>
+              <tr><td>400</td><td>0.0245</td><td>About one quarter of the first SD</td></tr>
+            </tbody>
+          </table></div>
+          <p>The experiment below generates 1,200 sample means for the selected value of <span class="math">n</span>. The left plot shows the averages gathering around <span class="math">0.6</span> (LLN), while the right plot shows the standardized error approaching the bell-shaped curve of the CLT.</p>
+          <div class="demo" id="simulation">
+            <div class="control-row">
+              <label for="sample-size">Sample size</label>
+              <select id="sample-size"><option value="25">n = 25</option><option value="100" selected>n = 100</option><option value="400">n = 400</option><option value="1600">n = 1600</option></select>
+            </div>
+            <div class="metrics" aria-live="polite">
+              <div class="metric"><span>Theoretical SD of sample mean</span><strong id="theoretical-sd">0.0490</strong></div>
+              <div class="metric"><span>Simulated P(|X̄ − 0.6| &gt; 0.1)</span><strong id="empirical-prob">—</strong></div>
+            </div>
+            <div class="charts">
+              <div class="chart-panel"><h4>Distribution of sample means</h4><canvas id="mean-chart" role="img" aria-label="Histogram of simulated sample means"></canvas><p>Population mean: 0.6</p></div>
+              <div class="chart-panel"><h4>Standardized sample means</h4><canvas id="standard-chart" role="img" aria-label="Histogram of standardized sample means with standard normal reference curve"></canvas><p>Normal curve shown for comparison</p></div>
+            </div>
+            <p class="small" style="margin:14px 0 0">The results come from a simulation. Small differences from the theoretical values are expected.</p>
+          </div>
+          <p>In short, larger samples make the sample mean more stable, but the rescaled random error can still have a meaningful limiting distribution.</p>
+        </section>
+        <a class="next-link" href="bayes.html"><span><small>Next · Part 2</small><strong>Conditional probability and Bayesian inference</strong></span><span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><span>Simone Paris · 2346573</span><span>Statistics · Homework 8</span></div></footer>
+</body>
+</html>
