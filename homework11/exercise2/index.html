@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework 11 | From multinomial counts to a Poisson limit</title><link rel="stylesheet" href="../style.css"></head>
+<body><main><a href="../index.html">← Homework 11</a>
+<header><small>Statistics · Homework 11 · Exercise 2</small>
+<h1>From multinomial counts to a Poisson limit</h1><p>Simone Paris · Student ID 2346573</p></header>
+<section><h2>Which counts have a Poisson limit?</h2>
+<p>Suppose each of n independent trials can produce one of r rare outcomes or an ordinary outcome. Fix λ₁,…,λᵣ &gt; 0 and let λ = ∑ᵢ λᵢ. For n &gt; λ, choose the probabilities</p>
+<div class="eq">pᵢ = λᵢ/n &nbsp; (i = 1,…,r), &nbsp; p₀ = 1 − λ/n.</div>
+<p>The counts (X₁,…,Xᵣ,X₀) have a multinomial distribution. Each rare count has fixed expectation npᵢ = λᵢ. The ordinary category absorbs the remaining probability. Without it, the proposed probabilities would sum to λ/n instead of 1. Its count grows with n, so we take the limit only for the rare counts.</p></section>
+<section><h2>Joint probability of fixed counts</h2>
+<p>Fix nonnegative integers k₁,…,kᵣ and write K = ∑ᵢ kᵢ. If Xᵢ = kᵢ for all rare categories, the remaining n − K trials must belong to category 0. For n ≥ K the multinomial formula gives</p>
+<div class="eq">P(X₁ = k₁,…,Xᵣ = kᵣ)<br>
+= [n!/(n − K)!] (1 − λ/n)<sup>n−K</sup> ∏ᵢ [(λᵢ/n)<sup>kᵢ</sup>/kᵢ!]<br>
+= [∏<sub>j=0</sub><sup>K−1</sup>(1 − j/n)] (1 − λ/n)<sup>n</sup> (1 − λ/n)<sup>−K</sup> ∏ᵢ [λᵢ<sup>kᵢ</sup>/kᵢ!].</div>
+<p>The first product tends to 1 because K is fixed (for K = 0 it is empty). The second factor tends to e<sup>−λ</sup> since n log(1 − λ/n) → −λ. The third tends to 1. Using λ = ∑ᵢ λᵢ, the limit becomes</p>
+<div class="eq">e<sup>−λ</sup> ∏ᵢ [λᵢ<sup>kᵢ</sup>/kᵢ!] = ∏ᵢ [e<sup>−λᵢ</sup> λᵢ<sup>kᵢ</sup>/kᵢ!].</div>
+<p>This is the product of r Poisson probability masses. It sums to 1 over all count vectors, so pointwise convergence of the masses gives convergence in distribution to independent Poisson variables with means λᵢ.</p>
+<h3>A single Poisson variable</h3>
+<p>Count any rare outcome as a success. The total Y = X₁ + … + Xᵣ is binomial with parameters n and λ/n. For each fixed k ≥ 0, the same factorization with one rare category gives</p>
+<div class="eq">P(Y = k) = [n! / ((n − k)! n<sup>k</sup>)] (λ<sup>k</sup>/k!) (1 − λ/n)<sup>n−k</sup> → e<sup>−λ</sup> λ<sup>k</sup>/k!.</div>
+<p>Thus Y converges in distribution to Poisson(λ). In Homework 10 this corresponds to counting arrivals over one unit of time, with each trial representing a short interval.</p></section>
+<section><h2>Numerical check with two rare outcomes</h2>
+<p>Set λ₁ = 2 and λ₂ = 1. The expected total is always 3. Move the slider to subdivide the same time interval into more trials.</p>
+<div class="panel"><label>Number of trials n = <output id="count"></output><input type="range" id="n" min="4" max="500" value="6"></label>
+<p><span class="green">Bars · Binomial(n, 3/n)</span> &nbsp; <span class="orange">Dots · Poisson(3)</span></p>
+<canvas id="path" role="img" aria-label="Probabilities for the total number of rare outcomes from zero to ten"></canvas>
+<p id="reading" role="status"></p></div>
+<p>The table checks the joint event X₁ = 2, X₂ = 1 before combining the categories. For finite n, Cov(X₁,X₂) = −np₁p₂ = −2/n because one trial cannot produce both outcomes. Independence in the limit follows from the factorization above.</p>
+<div class="scroll"><table><thead><tr><th>n</th><th>Joint probability</th><th>Absolute error</th><th>Covariance</th></tr></thead><tbody id="check"></tbody></table></div></section>
+<nav><a href="../index.html">All exercises</a><a href="../exercise3/index.html">Exercise 3 →</a></nav>
+<footer>Simone Paris · Sapienza University of Rome · MSc Cybersecurity</footer></main>
+<script src="../plots.js"></script><script src="simulation.js"></script></body></html>
