@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework 11 | Geometric Brownian motion and mean reversion</title><link rel="stylesheet" href="../style.css"></head>
+<body><main><a href="../index.html">← Homework 11</a>
+<header><small>Statistics · Homework 11 · Exercise 1</small>
+<h1>Geometric Brownian motion and mean reversion</h1><p>Simone Paris · Student ID 2346573</p></header>
+<section><h2>Two paths starting at the same level</h2>
+<p>In Homework 10 I generated a new waiting time at each jump of the Poisson process. Here both processes have continuous paths. I sample them at equally spaced times and use the same standard normal draw for each pair of updates. This makes it easier to see how each model responds to a shock.</p>
+<form class="panel" id="settings"><div class="controls">
+<label>Start x₀<input required type="number" id="x" min="1" max="200" value="100" step="any"></label>
+<label>Horizon T<input required type="number" id="t" min="0.5" max="10" value="5" step="any"></label>
+<label>GBM drift μ<input required type="number" id="mu" min="-.3" max=".3" value="0.08" step="any"></label>
+<label>GBM volatility σ<input required type="number" id="s" min="0" max=".5" value="0.2" step="any"></label>
+<label>OU target θ<input required type="number" id="theta" min="-100" max="200" value="80" step="any"></label>
+<label>OU speed κ<input required type="number" id="k" min=".05" max="10" value="1.5" step="any"></label>
+<label>OU noise η<input required type="number" id="eta" min="0" max="100" value="20" step="any"></label>
+<label>Seed<input required type="number" id="seed" min="1" max="2147483646" value="42"></label>
+<button>Simulate</button><button type="button" id="again">New seed</button></div>
+<p class="caption">Each run uses 500 steps and 3,000 pairs of paths. Keep the seed fixed to change one parameter at a time.</p></form>
+<div class="panel"><h3>First pair of trajectories</h3>
+<p><span class="green">GBM · S(t)</span> &nbsp; <span class="orange">OU · X(t)</span> &nbsp; <span class="caption">Dashed line · θ</span></p>
+<canvas id="path" role="img" aria-label="GBM and OU paths on a common scale"></canvas>
+<p id="reading" role="status"></p></div>
+<p>With seed 42 and the default parameters, the GBM path falls from 100 to 70.54 even though its theoretical mean rises to 149.18. The OU path ends below 80. Mean reversion describes the direction of the drift, so an individual path can still move away from the target.</p><p>With the default values, σx₀ = η = 20. Both processes start with the same instantaneous noise scale. If S doubles, a shock of the same size has twice the absolute effect on S. The OU noise scale stays at 20 regardless of X.</p>
+<h3>Terminal values across all paths</h3>
+<div class="scroll"><table><thead><tr><th>At time T</th><th>Empirical</th><th>Theoretical</th></tr></thead><tbody id="moments"></tbody></table></div>
+<p class="caption">Empirical variances use divisor 3,000. Large GBM values can strongly influence the sample variance.</p></section>
+<section><h2>How the simulation works</h2>
+<p>Let h = T/500. At each step I draw Z from N(0,1) using the Box–Muller transform. The updates below are exact for each process at the grid points. Reusing Z couples the two simulations for comparison. It does not reproduce the exact joint law of two equations driven by one continuous Brownian path.</p>
+<h3>Geometric Brownian motion (GBM)</h3>
+<div class="eq">dS = μS dt + σS dW, &nbsp; S(0) = x₀ &gt; 0</div>
+<p>Itô’s formula for log S gives drift μ − σ²/2 and diffusion coefficient σ. Integrating over one step and exponentiating gives</p>
+<div class="eq">S(t+h) = S(t) exp[(μ − σ²/2)h + σ√h Z].</div>
+<p>The exponential factor keeps S positive. Since E[exp(aZ)] = exp(a²/2), taking the first two moments of the solution gives</p>
+<div class="eq">E[S(t)] = x₀ e<sup>μt</sup><br>Var[S(t)] = x₀² e<sup>2μt</sup>(e<sup>σ²t</sup> − 1).</div>
+<h3>Ornstein–Uhlenbeck process (OU)</h3>
+<div class="eq">dX = κ(θ − X) dt + η dW, &nbsp; κ &gt; 0, &nbsp; X(0) = x₀</div>
+<p>Multiplying X − θ by e<sup>κt</sup> cancels the drift in its differential. Over one step the random term in X(t+h) is a centered Gaussian integral with variance η²∫₀ʰ e<sup>−2κu</sup> du. Writing q = e<sup>−κh</sup> gives</p>
+<div class="eq">X(t+h) = θ + q(X(t) − θ) + η√[(1 − q²)/(2κ)] Z.</div>
+<p>Taking a single step of length t from x₀ yields</p>
+<div class="eq">E[X(t)] = θ + (x₀ − θ)e<sup>−κt</sup><br>Var[X(t)] = η²(1 − e<sup>−2κt</sup>)/(2κ).</div>
+<p>Above θ the drift is negative, and below θ it is positive. With η &gt; 0 the process can cross zero and keeps fluctuating even when its mean is close to θ. Its variance approaches η²/(2κ). GBM has no restoring force toward a positive target. At the default positive drift its variance grows without bound.</p>
+<p>For example, reducing κ from 1.5 to 0.3 increases the time needed to halve the gap between the mean and the target, ln(2)/κ, from 0.46 to 2.31 time units.</p></section>
+<nav><a href="../index.html">All exercises</a><a href="../exercise2/index.html">Exercise 2 →</a></nav>
+<footer>Simone Paris · Sapienza University of Rome · MSc Cybersecurity</footer></main>
+<script src="../plots.js"></script><script src="simulation.js"></script></body></html>
