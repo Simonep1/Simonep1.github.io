@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework 11 | Markov’s and Chebyshev’s inequalities</title><link rel="stylesheet" href="../style.css"></head>
+<body><main><a href="../index.html">← Homework 11</a>
+<header><small>Statistics · Homework 11 · Exercise 3</small>
+<h1>Markov’s and Chebyshev’s inequalities</h1><p>Simone Paris · Student ID 2346573</p></header>
+<section><h2>Markov’s inequality</h2>
+<p>Let X be a nonnegative random variable with finite mean and let a &gt; 0. Then</p>
+<div class="eq">P(X ≥ a) ≤ E[X]/a.</div>
+<p>On the event A = {X ≥ a}, each observation contributes at least a to X. Outside A, X is still nonnegative. Hence X ≥ a 1<sub>A</sub> everywhere except possibly on a set of probability zero. Taking expectations gives</p>
+<div class="eq">E[X] ≥ a E[1<sub>A</sub>] = a P(A).</div>
+<p>Dividing by a proves the claim. The bound can be attained. If X takes only the values 0 and a, then X = a 1<sub>A</sub>.</p>
+<h3>Discrete and continuous forms</h3>
+<p>For a discrete variable, dropping the terms below a and replacing each remaining value by a can only decrease the sum.</p>
+<div class="eq">E[X] = ∑<sub>x≥0</sub> x P(X=x) ≥ ∑<sub>x≥a</sub> x P(X=x) ≥ a ∑<sub>x≥a</sub> P(X=x) = a P(X≥a).</div>
+<p>If X has density f, the same argument applies to the integral.</p>
+<div class="eq">E[X] = ∫₀<sup>∞</sup> x f(x) dx ≥ ∫<sub>a</sub><sup>∞</sup> x f(x) dx ≥ a ∫<sub>a</sub><sup>∞</sup> f(x) dx = a P(X≥a).</div></section>
+<section><h2>Chebyshev’s inequality</h2>
+<p>Now let X be any real random variable with finite mean μ and finite variance σ². For every ε &gt; 0,</p>
+<div class="eq">P(|X − μ| ≥ ε) ≤ σ²/ε².</div>
+<p>The squared deviation Y = (X − μ)² is nonnegative even when X can take negative values. Its expectation is σ². Apply Markov’s inequality to Y at threshold ε².</p>
+<div class="eq">P(|X − μ| ≥ ε) = P(Y ≥ ε²) ≤ E[Y]/ε² = σ²/ε².</div>
+<p>For σ &gt; 0, taking ε = kσ with k &gt; 0 gives P(|X − μ| ≥ kσ) ≤ 1/k². In particular at least 75% of the probability lies strictly within two standard deviations of the mean. If σ = 0, X equals μ almost surely, so the original inequality holds for every positive ε.</p>
+<h3>Direct proof for a density</h3>
+<p>Let D = (−∞, μ − ε] ∪ [μ + ε, ∞). On D the squared deviation is at least ε², so</p>
+<div class="eq">σ² = ∫<sub>ℝ</sub> (x − μ)² f(x) dx ≥ ∫<sub>D</sub> (x − μ)² f(x) dx<br>≥ ε² ∫<sub>D</sub> f(x) dx = ε² P(|X − μ| ≥ ε).</div>
+<p>Dividing by ε² gives the same result. The indicator proof also covers distributions with both discrete and continuous components.</p></section>
+<section><h2>Example from the Poisson simulation</h2>
+<p>Take a waiting time W with exponential rate 2. Its mean is 0.5 and its variance is 0.25. What is the probability of waiting at least 1.5 time units?</p>
+<p>Since W ≥ 0, the lower tail W ≤ −0.5 is impossible. The event W ≥ 1.5 is therefore equivalent to |W − 0.5| ≥ 1.</p>
+<table><thead><tr><th>Method</th><th>Result</th></tr></thead><tbody>
+<tr><td>Markov</td><td>≤ 0.5/1.5 ≈ 0.3333</td></tr>
+<tr><td>Chebyshev</td><td>≤ 0.25/1² = 0.25</td></tr>
+<tr><td>Exact exponential tail</td><td>e<sup>−3</sup> ≈ 0.0498</td></tr></tbody></table>
+<p>Here the variance gives a tighter bound. Both estimates leave considerable room because neither calculation uses the full shape of the exponential density.</p></section>
+<nav><a href="../index.html">All exercises</a><a href="../exercise1/index.html">Exercise 1 →</a></nav>
+<footer>Simone Paris · Sapienza University of Rome · MSc Cybersecurity</footer></main>
+</body></html>
